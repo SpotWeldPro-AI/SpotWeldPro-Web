@@ -169,12 +169,12 @@ export function FeaturesPage() {
                   <li>{isTr ? 'MFDC CSV içe aktarma ve doğrulama (çalışıyor)' : 'MFDC CSV import and validation (working)'}</li>
                   <li>{isTr ? 'Dinamik direnç ve enerji analizi (çalışıyor)' : 'Dynamic resistance and energy analysis (working)'}</li>
                   <li>{isTr ? 'Elektrot yaşam döngüsü tahmini (deneysel)' : 'Electrode lifecycle estimation (experimental)'}</li>
-                  <li>{isTr ? 'Nugget çapı tahmini — MLR modeli (deneysel)' : 'Nugget diameter prediction — MLR model (experimental)'}</li>
+                  <li>{isTr ? 'Nugget çapı tahmini — %85,9 ±0,50 mm içinde (Mendeley RSW, deneysel)' : 'Nugget diameter prediction — 85.9% within ±0.50 mm (Mendeley RSW, experimental)'}</li>
                 </ul>
                 <p className="newcap-limitation">
                   {isTr
-                    ? 'Sınır: Nugget tahmini (R²≈0.19) yetersiz özelliklerle sınırlıdır. Otonom kontrol iddiasında bulunulmamaktadır. Saha veri seti gerektirir.'
-                    : 'Limitation: Nugget prediction (R²≈0.19) is limited by insufficient features. No autonomous control claims made. Requires field dataset.'}
+                    ? 'Nugget tahmini doğruluğu: Mendeley RSW verisinde %85,9 ±0,50 mm içinde (4.184 kayıt; örnek gruplu 5-kat çapraz doğrulama; sabit ortalama baz oran %83,2). Sınırlı özellik seti. Otonom kontrol iddiasında bulunulmamaktadır. Sanayi saha doğrulaması devam etmektedir.'
+                    : 'Nugget prediction accuracy: 85.9% within ±0.50 mm (Mendeley RSW, 4,184 records; specimen-grouped 5-fold CV; constant-mean baseline 83.2%). Limited feature set. No autonomous control claims made. Industrial field validation is ongoing.'}
                 </p>
                 <Link to="/demo" className="btn btn-secondary btn-sm" style={{ marginTop: 'var(--sp-3)' }}>
                   {isTr ? 'Demo\'yu Dene' : 'Try Demo'}

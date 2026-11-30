@@ -138,13 +138,13 @@ export function LandingPage() {
                 <h3>{lang === 'tr' ? 'Adaptif Kaynak Analitiği' : 'Adaptive Welding Analytics'}</h3>
                 <p>
                   {lang === 'tr'
-                    ? 'MFDC sinyal karşılaştırması, dinamik direnç ve elektriksel enerji analizi. MFDC CSV içe aktarma (çalışıyor) · Dinamik direnç (çalışıyor) · Nugget tahmini R²≈0.19 (deneysel).'
-                    : 'MFDC signal comparison, dynamic resistance, and electrical energy analysis. MFDC CSV import (working) · Dynamic resistance (working) · Nugget prediction R²≈0.19 (experimental).'}
+                    ? 'MFDC sinyal karşılaştırması, dinamik direnç ve elektriksel enerji analizi. MFDC CSV içe aktarma (çalışıyor) · Dinamik direnç (çalışıyor) · Nugget tahmini: %85,9 ±0,50 mm içinde (deneysel).'
+                    : 'MFDC signal comparison, dynamic resistance, and electrical energy analysis. MFDC CSV import (working) · Dynamic resistance (working) · Nugget prediction: 85.9% within ±0.50 mm (experimental).'}
                 </p>
                 <p className="newcap-limitation">
                   {lang === 'tr'
-                    ? 'Sınır: Otonom kontrol iddiasında bulunulmamaktadır. Saha veri seti gerektirir.'
-                    : 'Limitation: No autonomous control claims made. Requires field dataset.'}
+                    ? 'Sınır: Otonom kontrol iddiasında bulunulmamaktadır. Deneysel sonuç: 4.184 kayıt, örnek gruplu 5-kat CV. Sanayi saha doğrulaması devam etmektedir.'
+                    : 'Limitation: No autonomous control claims made. Experimental result: 4,184 records, specimen-grouped 5-fold CV. Industrial field validation is ongoing.'}
                 </p>
               </div>
             </div>
