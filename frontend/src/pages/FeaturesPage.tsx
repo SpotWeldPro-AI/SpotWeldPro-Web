@@ -119,7 +119,7 @@ export function FeaturesPage() {
         <p className="viz-demo-note">{v2.illustrativeNote}</p>
 
         {/* ── New Capabilities (Phase C additions) ─────────────── */}
-        <section className="pub-section" aria-labelledby="newcap-title">
+        <section id="new-capabilities" className="pub-section" aria-labelledby="newcap-title">
           <div className="newcap-section">
             <span className="newcap-badge">{isTr ? 'Teknik Önizleme · Yeni' : 'Technical Preview · New'}</span>
             <h2 id="newcap-title" className="pub-h2" style={{ marginTop: 'var(--sp-2)' }}>

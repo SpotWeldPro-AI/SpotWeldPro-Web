@@ -104,6 +104,58 @@ export function LandingPage() {
           </div>
         </section>
 
+        {/* ── New Capabilities teaser ──────────────────────────── */}
+        <section className="pub-section" aria-labelledby="newcap-teaser-title">
+          <div className="newcap-section">
+            <span className="newcap-badge">
+              {lang === 'tr' ? 'Teknik Önizleme · Yeni' : 'Technical Preview · New'}
+            </span>
+            <h2 id="newcap-teaser-title" className="pub-h2" style={{ marginTop: 'var(--sp-2)' }}>
+              {lang === 'tr' ? 'Yeni Yetenekler' : 'New Capabilities'}
+            </h2>
+            <p className="pub-sub">
+              {lang === 'tr'
+                ? 'AI destekli kaynak muayenesi ve adaptif analitik — erken aşama, aktif geliştirme altında.'
+                : 'AI-powered weld inspection and adaptive analytics — early-stage, actively developed.'}
+            </p>
+            <div className="newcap-grid">
+              <div className="newcap-card">
+                <span className="newcap-card-code">AI-VIS</span>
+                <h3>{lang === 'tr' ? 'AI Görüntü Tabanlı Kaynak Muayenesi' : 'AI Image-Based Weld Inspection'}</h3>
+                <p>
+                  {lang === 'tr'
+                    ? 'Gerçek kaynak nokta görüntülerini 12 kodlu sınıflandırma şemasıyla analiz eder. Statik muayene (çalışıyor) · Görüntü ek açıklama (çalışıyor) · Adaptif eğitim döngüsü (deneysel).'
+                    : 'Analyses real weld spot images with a 12-code classification schema. Static inspection (working) · Image annotation (working) · Adaptive training loop (experimental).'}
+                </p>
+                <p className="newcap-limitation">
+                  {lang === 'tr'
+                    ? 'Sınır: Kapsamlı saha doğrulaması henüz tamamlanmadı.'
+                    : 'Limitation: Comprehensive field validation not yet complete.'}
+                </p>
+              </div>
+              <div className="newcap-card">
+                <span className="newcap-card-code">AW-ANA</span>
+                <h3>{lang === 'tr' ? 'Adaptif Kaynak Analitiği' : 'Adaptive Welding Analytics'}</h3>
+                <p>
+                  {lang === 'tr'
+                    ? 'MFDC sinyal karşılaştırması, dinamik direnç ve elektriksel enerji analizi. MFDC CSV içe aktarma (çalışıyor) · Dinamik direnç (çalışıyor) · Nugget tahmini R²≈0.19 (deneysel).'
+                    : 'MFDC signal comparison, dynamic resistance, and electrical energy analysis. MFDC CSV import (working) · Dynamic resistance (working) · Nugget prediction R²≈0.19 (experimental).'}
+                </p>
+                <p className="newcap-limitation">
+                  {lang === 'tr'
+                    ? 'Sınır: Otonom kontrol iddiasında bulunulmamaktadır. Saha veri seti gerektirir.'
+                    : 'Limitation: No autonomous control claims made. Requires field dataset.'}
+                </p>
+              </div>
+            </div>
+            <p style={{ marginTop: 'var(--sp-3)' }}>
+              <Link to="/features#new-capabilities" className="btn btn-secondary">
+                {lang === 'tr' ? 'Tüm Yetenekleri Gör' : 'View All Capabilities'}
+              </Link>
+            </p>
+          </div>
+        </section>
+
         {/* ── Engineering visualizations preview ───────────────── */}
         <section className="pub-section" aria-labelledby="viz-preview-title">
           <WeldVisualizationPanel v={t.features.viz} />
