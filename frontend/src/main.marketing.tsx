@@ -14,6 +14,7 @@ import { FeaturesPage } from './pages/FeaturesPage'
 import { HowItWorksPage } from './pages/HowItWorksPage'
 import { PackagesPage } from './pages/PackagesPage'
 import { DemoPage } from './pages/DemoPage'
+import { ScreenshotsPage } from './pages/ScreenshotsPage'
 import './styles.css'
 
 function MarketingLangProvider({ children }: { children: ReactNode }) {
@@ -32,6 +33,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/packages" element={<PackagesPage />} />
           <Route path="/demo" element={<DemoPage />} />
+          <Route path="/screenshots" element={<ScreenshotsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </MarketingLangProvider>
