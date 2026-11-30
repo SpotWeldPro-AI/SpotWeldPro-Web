@@ -232,6 +232,31 @@ export function LandingPage() {
           </p>
         </section>
 
+        {/* ── Screenshots teaser ───────────────────────────────── */}
+        <section className="pub-section land-screenshots-teaser" aria-labelledby="screenshots-teaser-title">
+          <h2 id="screenshots-teaser-title" className="pub-h2">
+            {lang === 'tr' ? 'Uygulamayı Görün' : 'See the Application'}
+          </h2>
+          <p className="pub-sub">
+            {lang === 'tr'
+              ? 'Çalışan uygulamadan gerçek ekranlar — düzenlenmemiş.'
+              : 'Real screens from the working application — unedited.'}
+          </p>
+          <div className="land-screenshots-scroll" aria-label={lang === 'tr' ? 'Ekranlar' : 'Screenshots'}>
+            {['01_dashboard.png','02_weld_analysis.png','04_lobe_lab.png',
+              '05_static_inspection.png','06_statistical_doe.png','12_energy.png'].map(f => (
+              <div key={f} className="land-screenshots-thumb" aria-hidden="true">
+                <img src={`${import.meta.env.BASE_URL}screenshots/${f}`} alt="" loading="lazy" />
+              </div>
+            ))}
+          </div>
+          <p style={{ marginTop: 'var(--sp-3)' }}>
+            <Link to="/screenshots" className="btn btn-secondary">
+              {lang === 'tr' ? 'Tüm Ekranları Gör (20)' : 'View All Screenshots (20)'}
+            </Link>
+          </p>
+        </section>
+
         {/* ── Demo CTA ──────────────────────────────────────────── */}
         <section className="pub-section land-demo-cta" aria-labelledby="demo-cta-title">
           <h2 id="demo-cta-title" className="pub-h2">{t.cta.primary}</h2>

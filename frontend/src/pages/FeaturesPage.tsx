@@ -11,6 +11,7 @@ export function FeaturesPage() {
   const v2 = t.featuresV2
 
   const sectionMap = Object.fromEntries(v2.sections.map(s => [s.slug, s]))
+  const isTr = lang === 'tr'
 
   return (
     <PublicLayout>
@@ -116,6 +117,109 @@ export function FeaturesPage() {
         <WeldVisualizationPanel v={f.viz} />
 
         <p className="viz-demo-note">{v2.illustrativeNote}</p>
+
+        {/* ── New Capabilities (Phase C additions) ─────────────── */}
+        <section className="pub-section" aria-labelledby="newcap-title">
+          <div className="newcap-section">
+            <span className="newcap-badge">{isTr ? 'Teknik Önizleme · Yeni' : 'Technical Preview · New'}</span>
+            <h2 id="newcap-title" className="pub-h2" style={{ marginTop: 'var(--sp-2)' }}>
+              {isTr ? 'Yeni Yetenekler' : 'New Capabilities'}
+            </h2>
+            <p className="pub-sub">
+              {isTr
+                ? 'Aktif geliştirme altındaki yetenekler — erken aşamada, kapsamlı saha doğrulaması henüz tamamlanmadı.'
+                : 'Capabilities under active development — early-stage, comprehensive field validation not yet complete.'}
+            </p>
+            <div className="newcap-grid">
+              {/* AI Image Inspection */}
+              <div className="newcap-card">
+                <span className="newcap-card-code">AI-VIS</span>
+                <h3>{isTr ? 'AI Görüntü Tabanlı Kaynak Muayenesi' : 'AI Image-Based Weld Inspection'}</h3>
+                <p>
+                  {isTr
+                    ? 'Gerçek kaynak nokta görüntülerini 12 kodlu sınıflandırma şemasıyla analiz eder. Hough çevresi tespiti ile görüntü ek açıklama akışını birleştirir. Veri seti yönetimi ve eğitim hazırlığı için insan doğrulama arayüzü içerir.'
+                    : 'Analyses real weld spot images with a 12-code classification schema. Combines Hough circle detection with an image annotation workflow. Includes human review interface for dataset management and training readiness.'}
+                </p>
+                <ul style={{ color: 'var(--text-secondary)', fontSize: 'var(--fs-body)', paddingLeft: 'var(--sp-4)', lineHeight: '1.8' }}>
+                  <li>{isTr ? 'Statik muayene modülü (çalışıyor)' : 'Static inspection module (working)'}</li>
+                  <li>{isTr ? 'Görüntü yükleme ve ek açıklama (çalışıyor)' : 'Image upload and annotation (working)'}</li>
+                  <li>{isTr ? 'İnsan doğrulama akışı (çalışıyor)' : 'Human review workflow (working)'}</li>
+                  <li>{isTr ? 'Adaptif model eğitim döngüsü (deneysel)' : 'Adaptive model training loop (experimental)'}</li>
+                </ul>
+                <p className="newcap-limitation">
+                  {isTr
+                    ? 'Sınır: Model performansı kullanıcı veri setine bağlıdır. Referans saha doğrulaması tamamlanmadı.'
+                    : 'Limitation: Model performance depends on user dataset. Reference field validation not yet complete.'}
+                </p>
+                <Link to="/screenshots#ai-vision" className="btn btn-secondary btn-sm" style={{ marginTop: 'var(--sp-3)' }}>
+                  {isTr ? 'Ekranlara Bak' : 'View Screenshots'}
+                </Link>
+              </div>
+
+              {/* Adaptive Welding Analytics */}
+              <div className="newcap-card">
+                <span className="newcap-card-code">AW-ANA</span>
+                <h3>{isTr ? 'Adaptif Kaynak Analitiği' : 'Adaptive Welding Analytics'}</h3>
+                <p>
+                  {isTr
+                    ? 'MFDC kaynak kontrolörü verilerini (akım, voltaj, direnç eğrileri) içe aktarır ve nugget çapını analitik modellerle tahmin eder. Elektrot ömür döngüsü takibi ve adaptif parametre önerileri sunar.'
+                    : 'Imports MFDC welding controller data (current, voltage, resistance curves) and predicts nugget diameter with analytical models. Provides electrode lifecycle tracking and adaptive parameter recommendations.'}
+                </p>
+                <ul style={{ color: 'var(--text-secondary)', fontSize: 'var(--fs-body)', paddingLeft: 'var(--sp-4)', lineHeight: '1.8' }}>
+                  <li>{isTr ? 'MFDC CSV içe aktarma ve doğrulama (çalışıyor)' : 'MFDC CSV import and validation (working)'}</li>
+                  <li>{isTr ? 'Dinamik direnç ve enerji analizi (çalışıyor)' : 'Dynamic resistance and energy analysis (working)'}</li>
+                  <li>{isTr ? 'Elektrot yaşam döngüsü tahmini (deneysel)' : 'Electrode lifecycle estimation (experimental)'}</li>
+                  <li>{isTr ? 'Nugget çapı tahmini — MLR modeli (deneysel)' : 'Nugget diameter prediction — MLR model (experimental)'}</li>
+                </ul>
+                <p className="newcap-limitation">
+                  {isTr
+                    ? 'Sınır: Nugget tahmini (R²≈0.19) yetersiz özelliklerle sınırlıdır. Otonom kontrol iddiasında bulunulmamaktadır. Saha veri seti gerektirir.'
+                    : 'Limitation: Nugget prediction (R²≈0.19) is limited by insufficient features. No autonomous control claims made. Requires field dataset.'}
+                </p>
+                <Link to="/demo" className="btn btn-secondary btn-sm" style={{ marginTop: 'var(--sp-3)' }}>
+                  {isTr ? 'Demo\'yu Dene' : 'Try Demo'}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Technical Preview Disclaimer ──────────────────────── */}
+        <div className="tech-preview-section" role="note" aria-labelledby="techprev-title">
+          <h2 id="techprev-title" className="pub-h2" style={{ marginBottom: 'var(--sp-2)' }}>
+            {isTr ? 'Teknik Önizleme Bildirimi' : 'Technical Preview Disclosure'}
+          </h2>
+          <p style={{ color: 'var(--text-secondary)', marginBottom: 'var(--sp-4)' }}>
+            {isTr
+              ? 'SpotWeldPro AI, aktif olarak geliştirilen mühendislik yazılımıdır. Aşağıdaki tablo mevcut durumu açıkça ortaya koymaktadır.'
+              : 'SpotWeldPro AI is engineering software under active development. The table below states current status clearly.'}
+          </p>
+          <div className="tech-preview-grid">
+            <div className="tech-preview-col tech-preview-col--ok">
+              <h3>{isTr ? '✓ Doğrulanmış / Çalışıyor' : '✓ Verified / Working'}</h3>
+              <ul>
+                <li>{isTr ? 'Kaynak kalite analizi (10 modül)' : 'Weld quality analysis (10 modules)'}</li>
+                <li>{isTr ? 'Taguchi DOE ve ANOVA (L4–L27)' : 'Taguchi DOE and ANOVA (L4–L27)'}</li>
+                <li>{isTr ? 'Proses penceresi (Lobe Lab)' : 'Process window (Lobe Lab)'}</li>
+                <li>{isTr ? 'I²Rt enerji hesaplama' : 'I²Rt energy calculation'}</li>
+                <li>{isTr ? 'Görüntü tabanlı muayene ve ek açıklama' : 'Image-based inspection and annotation'}</li>
+                <li>{isTr ? 'Organizasyon tabanlı RBAC' : 'Organisation-based RBAC'}</li>
+                <li>{isTr ? 'Dijital kaynak pasaportu (API katmanı)' : 'Digital weld passport (API layer)'}</li>
+              </ul>
+            </div>
+            <div className="tech-preview-col tech-preview-col--no">
+              <h3>{isTr ? '✗ İddia Edilmeyen / Mevcut Değil' : '✗ Not Claimed / Not Present'}</h3>
+              <ul>
+                <li>{isTr ? 'Üretim sertifikasyonu veya endüstriyel sınıf' : 'Production certification or industrial grade'}</li>
+                <li>{isTr ? 'Açık kaynak veya özgür lisans' : 'Open source or free license'}</li>
+                <li>{isTr ? 'Tam doğrulanmış nugget tahmini' : 'Fully validated nugget prediction'}</li>
+                <li>{isTr ? 'Otonom kaynak kontrolü' : 'Autonomous welding control'}</li>
+                <li>{isTr ? 'Üretim ortamında doğrulanmış canlı izleme' : 'Production-validated live monitoring'}</li>
+                <li>{isTr ? 'Garantili SLA veya ticari destek' : 'Guaranteed SLA or commercial support'}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
 
         {/* ── Trust note ────────────────────────────────────────── */}
         <aside className="pub-trust" role="note">
